@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: best-biang-biang-java
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_absent
+    mapper:
+      sort-properties-alphabetically: false
+    deserialization:
+      # Reject 8.5 for an integer field (the contract's Score) instead of truncating it to 8.
+      accept-float-as-int: false
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-only
+
+  flyway:
+    default-schema: bbb
+    create-schemas: true
+    locations:
+      - "db/migration"
+      - "db/seed"
+
+  datasource:
+    hikari:
+      schema: bbb
+      initialization-fail-timeout: 60000
+      connection-timeout: 3000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include:
+            - readinessState
+            - db
