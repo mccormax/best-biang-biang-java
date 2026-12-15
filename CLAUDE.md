@@ -36,7 +36,8 @@ and Java services. The same API already exists in Kotlin (`../best-biang-biang-j
 
 ## Context
 
-- Spec: `../best-biang-biang/docs/openapi.yaml` (authoritative) and `../best-biang-biang/docs/ARCHITECTURE.md` (§5 data
+- Spec: `docs/openapi.yaml`, a copy of the authoritative `../best-biang-biang/docs/openapi.yaml` (check they match with
+  the `diff -q` in the README before relying on it), and `../best-biang-biang/docs/ARCHITECTURE.md` (§5 data
   model, §6 API rules, §7 errors).
 - The Flyway migrations (`db/migration`, `db/seed`) and `application.yaml` are copied from the Kotlin repo; keep the
   schema identical so both backends can serve the same frontend.

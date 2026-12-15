@@ -1,8 +1,15 @@
 # Best Biang Biang in Java
 
 The [Best Biang Biang](../best-biang-biang) API in **Java 25 and Spring Boot 4**, built with **Maven**. It implements
-`../best-biang-biang/docs/openapi.yaml` unchanged, like the [Kotlin](../best-biang-biang-jvm) and TypeScript versions,
-and uses the same Postgres schema, so any of them can serve the same frontend.
+the OpenAPI contract in [`docs/openapi.yaml`](docs/openapi.yaml) unchanged, like the [Kotlin](../best-biang-biang-jvm)
+and TypeScript versions, and uses the same Postgres schema, so any of them can serve the same frontend.
+
+`docs/openapi.yaml` is a copy; the authoritative spec is `../best-biang-biang/docs/openapi.yaml`. After the spec
+changes there, copy it over and check:
+
+```bash
+diff -q docs/openapi.yaml ../best-biang-biang/docs/openapi.yaml && echo "spec in sync"
+```
 
 **I write the application code myself** to get fluent in modern Java; an AI assistant sets up plumbing and reviews (see
 [CLAUDE.md](CLAUDE.md)). Progress: [PROGRESS.md](PROGRESS.md).
