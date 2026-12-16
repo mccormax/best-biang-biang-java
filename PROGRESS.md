@@ -29,3 +29,9 @@
 - [ ] Optional: deploy the Java image in place of the Kotlin one on bunny
 
 ### Notes
+
+- 2026-12-16: started a vertical slice for `POST /api/dishes/{dish_id}/reviews` across steps 3 to 5.
+  `ReviewController` (sealed-result `switch`, `ProblemDetail`), `ReviewOutput`, `ReviewService` (`@Transactional`,
+  FR-4 via `Score.requiresText()`) and the `Store` interface are written; `JdbcStore` is still stubs. Skipping the
+  fake-`Store` unit tests for time. Next: implement the four `JdbcStore` methods the slice uses (`dish`, `restaurant`,
+  `getOrCreateOffering` with `ON CONFLICT`, `insertReview`), then run the conformance `reviews` tests.
