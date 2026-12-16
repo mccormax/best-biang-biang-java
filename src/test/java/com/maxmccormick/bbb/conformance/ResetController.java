@@ -24,7 +24,6 @@ class ResetController {
         this.flyway = flyway;
     }
 
-    /** Drops everything in the schema, then re-runs the schema and seed migrations. */
     @PostMapping("/reset")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void reset() {

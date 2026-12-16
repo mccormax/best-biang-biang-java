@@ -42,7 +42,7 @@ class RatingTest {
         );
     }
 
-    /** Input scores, with the expected mean and lower median (docs/SPEC.md FR-2). */
+    /** With an even count, the median is the lower of the two middle scores (SPEC FR-2). */
     record Case(List<Integer> scores, double expectedMean, int expectedMedian) {}
 
     @Test

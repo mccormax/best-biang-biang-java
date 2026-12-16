@@ -5,10 +5,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.OptionalDouble;
 
-/**
- * An offering's rating. Mean and median are null when there are no reviews; the distribution always has 11 entries,
- * for scores 1 to 11.
- */
+/** Mean and median are null when there are no reviews. */
 public record Rating(
         int reviewCount,
         @Nullable Double meanScore,

@@ -26,7 +26,6 @@ public record ScoreDistribution(List<Integer> counts) {
         return new ScoreDistribution(IntStream.of(counts).boxed().toList());
     }
 
-    /** One entry per score, in ascending score order, including scores with a count of 0. */
     public List<ScoreCount> scoreCounts() {
         return IntStream.range(0, SIZE)
                 .mapToObj(i -> new ScoreCount(new Score(Score.MIN + i), counts.get(i)))
